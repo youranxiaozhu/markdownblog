@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.language | default('en') }}" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site.title }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="/feed.xml">
+    <link rel="stylesheet" href="/static/style.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="site-title">{{ site.title }}</a>
+            <nav class="site-nav">
+                <a href="/">Home</a>
+                <a href="/archive.html">Archive</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="sun">&#9728;</span>
+                    <span class="moon">&#9790;</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; {{ site.author | default('Blog') }} &middot; Built with <a href="https://github.com/zhuchaojie/markdownblog">MarkdownBlog</a></p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

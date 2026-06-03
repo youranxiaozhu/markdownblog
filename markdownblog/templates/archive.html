@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Archive - {{ site.title }}{% endblock %}
+
+{% block content %}
+<div class="archive">
+    <h1>Archive</h1>
+
+    {% if tags %}
+    <section class="tags-section">
+        <h2>Tags</h2>
+        <div class="tag-cloud">
+            {% for tag, tag_posts in tags.items() %}
+            <a href="#{{ tag }}" class="tag">{{ tag }} ({{ tag_posts | length }})</a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="posts-by-year">
+        {% set ns = namespace(current_year='') %}
+        {% for post in posts %}
+            {% set year = post.date.strftime('%Y') if post.date else 'Unknown' %}
+            {% if year != ns.current_year %}
+                {% if ns.current_year != '' %}</ul>{% endif %}
+                <h2>{{ year }}</h2>
+                <ul class="archive-list">
+                {% set ns.current_year = year %}
+            {% endif %}
+            <li>
+                <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+                <a href="/{{ post.slug }}/">{{ post.title }}</a>
+                {% if post.tags %}
+                <span class="archive-tags">
+                    {% for tag in post.tags %}
+                    <a href="#{{ tag }}" class="tag tag-small">{{ tag }}</a>
+                    {% endfor %}
+                </span>
+                {% endif %}
+            </li>
+        {% endfor %}
+        {% if ns.current_year != '' %}</ul>{% endif %}
+    </section>
+
+    {% if tags %}
+    <section class="tag-posts">
+        {% for tag, tag_posts in tags.items() %}
+        <h3 id="{{ tag }}">{{ tag }}</h3>
+        <ul class="archive-list">
+            {% for post in tag_posts %}
+            <li>
+                <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+                <a href="/{{ post.slug }}/">{{ post.title }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

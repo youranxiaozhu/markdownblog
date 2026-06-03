@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "markdownblog"
+version = "1.0.0"
+description = "Zero-config Markdown blog engine"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "ZhuChaojie" }]
+dependencies = [
+    "markdown",
+    "jinja2",
+    "click",
+    "feedgen",
+    "watchfiles",
+    "rich",
+    "pyyaml",
+]
+
+[project.scripts]
+markdownblog = "markdownblog.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["markdownblog*"]

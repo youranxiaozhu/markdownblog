@@ -1,0 +1,8 @@
+title: My Awesome Blog
+description: A personal blog powered by MarkdownBlog
+author: Jane Doe
+url: https://example.com
+language: en
+posts_per_page: 10
+date_format: "%B %d, %Y"
+syntax_theme: monokai

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - {{ site.title }}{% endblock %}
+{% block description %}{{ post.description | default(site.description) }}{% endblock %}
+
+{% block content %}
+<article class="post">
+    <header class="post-header">
+        <h1 class="post-title">{{ post.title }}</h1>
+        <div class="post-meta">
+            {% if post.date_display %}
+            <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+            {% endif %}
+            {% if post.reading_time %}
+            <span class="reading-time">&middot; {{ post.reading_time }} min read</span>
+            {% endif %}
+        </div>
+        {% if post.tags %}
+        <div class="post-tags">
+            {% for tag in post.tags %}
+            <a href="/archive.html#{{ tag }}" class="tag">{{ tag }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </header>
+
+    {% if post.toc %}
+    <details class="toc">
+        <summary>Table of Contents</summary>
+        {{ post.toc | safe }}
+    </details>
+    {% endif %}
+
+    <div class="post-content">
+        {{ post.content_html | safe }}
+    </div>
+
+    <footer class="post-footer">
+        <p>Written by {{ site.author }}</p>
+    </footer>
+</article>
+
+{% if posts | length > 1 %}
+<nav class="post-nav">
+    {% set current_index = posts.index(post) if post in posts else -1 %}
+    {% if current_index < posts | length - 1 %}
+    <a href="/{{ posts[current_index + 1].slug }}/" class="prev">&larr; {{ posts[current_index + 1].title }}</a>
+    {% endif %}
+    {% if current_index > 0 %}
+    <a href="/{{ posts[current_index - 1].slug }}/" class="next">{{ posts[current_index - 1].title }} &rarr;</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

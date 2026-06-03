@@ -1,0 +1,7 @@
+markdown
+jinja2
+click
+feedgen
+watchfiles
+rich
+pyyaml
